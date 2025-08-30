@@ -1,0 +1,34 @@
+--// Services
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+--// GUI Setup
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = playerGui
+
+local jumpscareImage = Instance.new("ImageLabel")
+jumpscareImage.Size = UDim2.new(1, 0, 1, 0)
+jumpscareImage.Position = UDim2.new(0, 0, 0, 0)
+jumpscareImage.BackgroundTransparency = 1
+jumpscareImage.Image = "rbxassetid://7074723096" -- Bacon Hair image
+jumpscareImage.Visible = false
+jumpscareImage.Parent = screenGui
+
+--// Sound (Raining Tacos 🎶)
+local jumpscareSound = Instance.new("Sound")
+jumpscareSound.SoundId = "rbxassetid://142376088" -- It's Raining Tacos audio
+jumpscareSound.Volume = 5
+jumpscareSound.Parent = playerGui
+
+--// Function
+local function triggerJumpscare()
+	jumpscareImage.Visible = true
+	jumpscareSound:Play()
+	task.wait(3)
+	jumpscareImage.Visible = false
+end
+
+-- Example trigger (after 5 seconds)
+task.wait(5)
+triggerJumpscare()
